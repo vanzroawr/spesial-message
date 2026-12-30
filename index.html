@@ -7,30 +7,14 @@
 <title>A little message for you 💗</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
-  font-family:Georgia,"Times New Roman",serif;color:#75465b;
-  background:linear-gradient(135deg,#fff8fb,#f8dce8,#fffafd);
-  overflow-x:hidden
-}
-body:before,body:after{
-  content:"✿  ❀  ✿  ❀  ✿";position:fixed;left:0;right:0;text-align:center;
-  color:#e8a9c2;font-size:25px;letter-spacing:15px;opacity:.65;pointer-events:none
-}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;font-family:Georgia,"Times New Roman",serif;color:#75465b;background:linear-gradient(135deg,#fff8fb,#f8dce8,#fffafd);overflow-x:hidden}
+body:before,body:after{content:"✿  ❀  ✿  ❀  ✿";position:fixed;left:0;right:0;text-align:center;color:#e8a9c2;font-size:25px;letter-spacing:15px;opacity:.65;pointer-events:none}
 body:before{top:18px}body:after{bottom:18px}
-.card{
-  width:min(100%,520px);padding:30px 24px;border:1px solid #f1c5d7;
-  border-radius:25px;background:rgba(255,255,255,.88);
-  box-shadow:0 12px 35px rgba(166,91,123,.14);text-align:center
-}
+.card{width:min(100%,520px);padding:30px 24px;border:1px solid #f1c5d7;border-radius:25px;background:rgba(255,255,255,.88);box-shadow:0 12px 35px rgba(166,91,123,.14);text-align:center}
 .bow{font-size:38px;margin-bottom:8px}
 h1{font-size:30px;margin:8px 0 12px;color:#c36c91}
 p{line-height:1.75}
-button{
-  margin-top:18px;border:0;border-radius:999px;padding:13px 25px;
-  background:#d985a8;color:white;font-weight:bold;font-size:15px;
-  cursor:pointer;box-shadow:0 5px 14px rgba(190,104,143,.22)
-}
+button{margin-top:18px;border:0;border-radius:999px;padding:13px 25px;background:#d985a8;color:white;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 5px 14px rgba(190,104,143,.22)}
 button:active{transform:scale(.98)}
 #letter{display:none;text-align:left;animation:appear .8s ease}
 #letter h2{text-align:center;color:#c36c91}
@@ -41,28 +25,51 @@ button:active{transform:scale(.98)}
 </head>
 <body>
 <main class="card">
-  <section id="intro">
-    <div class="bow">🎀</div>
-    <h1>Siap?? 💗</h1>
-    <p>ada sesuatu kecil yang mau aku kasih ke kamu...</p>
-    <button onclick="openLetter()">AKU SIAP 🌷</button>
-  </section>
-
-  <section id="letter">
-    <div class="bow" style="text-align:center">🎀</div>
-    <h2> A little message for you 💗 </h2>
-    <div class="message">heppy new year sayangg 💗
+<section id="intro">
+<div class="bow">🎀</div>
+<h1>Siap?? 💗</h1>
+<p>ada sesuatu kecil yang mau aku kasih ke kamu...</p>
+<button onclick="openLetter()">AKU SIAP 🌷</button>
+</section>
+<section id="letter">
+<div class="bow" style="text-align:center">🎀</div>
+<h2>A little message for you 💗</h2>
+<div class="message">heppy new year sayangg 💗
 aku mau jujur, aku udah lama nyimpen ini. aku emang gak se romantis orang diluaran sana, gak pinter kata² manis, tapi sejak kenal kamu hari² aku jadi jauh lebih cerah.
 aku gak mau bertele² aku mau nanya langsung...
 mau gak kamu jadi pacar aku? kamu tuh bikin aku nyaman banget, ngobrol sama kamu tuh selalu nyambung, dan aku pengennya tiap hari aku tuh sama kamu terus. jadi, boleh ya aku temenin kamu mulai tahun ini? meyby ini buat kamu kaget karna tiba² banget, tapi aku gak mau pendem terus, jadi aku jujur aja setelah sekian lama aku pendem dan nyari waktu yg tepat buat ngomongin ini langsung</div>
-    <div class="heart">💗 🌷 💗</div>
-  </section>
+<div class="heart">💗 🌷 💗</div>
+</section>
 </main>
 <script>
+function playChime(){
+  try{
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioContext();
+    const now = ctx.currentTime;
+    [523.25,659.25,783.99].forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type="sine";
+      osc.frequency.setValueAtTime(freq,now+i*0.13);
+      gain.gain.setValueAtTime(0.0001,now+i*0.13);
+      gain.gain.exponentialRampToValueAtTime(0.12,now+i*0.13+0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+i*0.13+0.55);
+      osc.connect(gain);gain.connect(ctx.destination);
+      osc.start(now+i*0.13);osc.stop(now+i*0.13+0.58);
+    });
+    setTimeout(()=>ctx.close(),1200);
+  }catch(e){}
+}
 function openLetter(){
+  const music = document.getElementById('music');
+  music.play();
+
+  playChime();
   document.getElementById('intro').style.display='none';
   document.getElementById('letter').style.display='block';
 }
 </script>
+<audio id="music" src="AUD-20261231-WA002.mp3" loop></audio>
 </body>
 </html>
